@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('student');</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i data-lucide="layers" style="color:#fff" width="22" height="22"></i></span>
+        <span>
+          <div class="brand-name">Skill Evolution</div>
+          <div class="brand-tag">Learn &bull; Grow &bull; Succeed</div>
+        </span>
+      </a>
+      <nav class="nav-group">
+      <a href="dashboard.html" class="nav-item active"><i data-lucide="layout-dashboard"></i><span class="nav-label">Dashboard</span></a>
+      <a href="courses.html" class="nav-item"><i data-lucide="book-open"></i><span class="nav-label">My Courses</span></a>
+      <a href="live-classes.html" class="nav-item"><i data-lucide="video"></i><span class="nav-label">Live Classes</span></a>
+      <a href="assignments.html" class="nav-item"><i data-lucide="clipboard-list"></i><span class="nav-label">Assignments</span></a>
+      <a href="quiz.html" class="nav-item"><i data-lucide="check-square"></i><span class="nav-label">Quizzes</span></a>
+      <a href="notes.html" class="nav-item"><i data-lucide="file-text"></i><span class="nav-label">Notes & Resources</span></a>
+      <a href="attendance.html" class="nav-item"><i data-lucide="calendar-check"></i><span class="nav-label">Attendance</span></a>
+      <a href="internship-tracker.html" class="nav-item"><i data-lucide="briefcase"></i><span class="nav-label">Internship Tracker</span></a>
+      <a href="certificates.html" class="nav-item"><i data-lucide="award"></i><span class="nav-label">Certificates</span></a>
+      <a href="rewards.html" class="nav-item"><i data-lucide="coins"></i><span class="nav-label">Rewards &amp; Coins</span></a>
+      <a href="ai-mentor.html" class="nav-item"><i data-lucide="bot"></i><span class="nav-label">AI Mentor</span></a>
+      <a href="leaderboard.html" class="nav-item"><i data-lucide="trophy"></i><span class="nav-label">Leaderboard</span></a>
+      <a href="announcements.html" class="nav-item"><i data-lucide="megaphone"></i><span class="nav-label">Announcements</span></a>
+      <a href="career-path.html" class="nav-item"><i data-lucide="compass"></i><span class="nav-label">Career Path</span></a>
+      <a href="#" data-open-notifications class="nav-item"><i data-lucide="bell"></i><span class="nav-label">Notifications</span><span class="nav-badge">3</span></a>
+      <a href="announcements.html#calendar" class="nav-item"><i data-lucide="calendar"></i><span class="nav-label">Calendar</span></a>
+      <a href="profile.html" class="nav-item"><i data-lucide="user"></i><span class="nav-label">Profile</span></a>
+      <a href="settings.html" class="nav-item"><i data-lucide="settings"></i><span class="nav-label">Settings</span></a>
+      </nav>
+    </aside>
+    <div class="scrim" data-menu-toggle></div>
+  <div class="main">
+    <header class="topbar">
+        <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="search-bar">
+          <i data-lucide="search" width="17" height="17"></i>
+          <input type="text" placeholder="Search courses, lessons, notes...">
+        </div>
+        <div class="topbar-spacer"></div>
+        <a href="rewards.html" class="coin-pill">
+          <span class="coin-ico"><i data-lucide="coins" width="14" height="14" style="color:#fff"></i></span>
+          <span>SE Coins</span>
+        </a>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot"></span></button>
+        <div class="dropdown" data-dropdown style="position:relative;">
+          <a href="profile.html" class="profile-chip">
+            <img src="https://i.pravatar.cc/80?img=47" alt="Profile" class="avatar">
+            <span>
+              <div class="name">Hi, <span data-bind="firstName">Manisha</span></div>
+              <div class="role">Student</div>
+            </span>
+            <i data-lucide="chevron-down" width="15" height="15"></i>
+          </a>
+        </div>
+      </header>
+    <main class="content">
+
+      <div class="card card-pad flex-between fade-up" id="attendance" style="background:linear-gradient(120deg, var(--violet-600), var(--violet-700)); color:#fff; border:none;">
+        <div>
+          <h2 style="font-size:22px;">Good Morning, <span data-bind="firstName">Manisha</span> 👋</h2>
+          <p style="color:rgba(255,255,255,0.8); margin-top:6px; font-size:14px;">Keep learning, keep growing. You're doing great!</p>
+        </div>
+        <div class="flex gap-8" style="background:rgba(255,255,255,0.15); padding:10px 18px; border-radius:14px;">
+          <i data-lucide="flame" style="color:#F0A93A"></i>
+          <span><strong><span data-bind="streak">12</span> Days</strong><br><span style="font-size:11.5px; opacity:.85;">Learning Streak</span></span>
+        </div>
+      </div>
+
+      <div class="grid grid-4 mt-24">
+        <div class="card stat-card">
+          <div class="stat-ico" style="background:var(--violet-50);"><i data-lucide="book-open" style="color:var(--violet-600)"></i></div>
+          <div><p>Courses Enrolled</p><h4 data-bind="courses">8</h4><span class="delta small" data-bind="coursesDelta">+2 this month</span></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-ico" style="background:var(--green-bg);"><i data-lucide="graduation-cap" style="color:var(--green)"></i></div>
+          <div><p>Lessons Completed</p><h4 data-bind="lessons">24</h4><span class="delta small" data-bind="lessonsDelta">+6 this week</span></div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-ico" style="background:var(--blue-bg);"><i data-lucide="clipboard-check" style="color:var(--blue)"></i></div>
+          <div><p>Assignments Done</p><h4 data-bind="assignments">12</h4><span class="delta small" data-bind="assignmentsDelta">+3 this week</span></div>
+        </div>
+        <div class="card stat-card" id="skill-coins">
+          <div class="stat-ico" style="background:var(--gold-bg);"><i data-lucide="coins" style="color:var(--gold)"></i></div>
+          <div><p>SE Coins</p><h4 data-bind="coins">1,250</h4><span class="delta small" data-bind="coinsDelta">Current balance</span></div>
+        </div>
+      </div>
+
+      <div class="grid grid-main-side mt-24">
+        <div class="grid" style="grid-template-columns:1fr 1fr; gap:20px;">
+          <div class="card card-pad" style="background:linear-gradient(150deg, var(--violet-600), var(--ink-900)); color:#fff; border:none; position:relative; overflow:hidden;">
+            <i data-lucide="sparkles" style="position:absolute; top:18px; right:18px; color:rgba(255,255,255,.5)"></i>
+            <h3 style="font-size:17px;">AI Mentor</h3>
+            <p style="font-size:12.5px; color:rgba(255,255,255,.65); margin-top:2px;">Your personal learning assistant</p>
+            <p style="font-size:13px; color:rgba(255,255,255,.85); margin-top:18px; line-height:1.6;">Ask me anything about your courses, career or doubts.</p>
+            <a href="ai-mentor.html" class="btn btn-block mt-16" style="background:#fff; color:var(--violet-700);">Chat Now <i data-lucide="arrow-right" width="16" height="16"></i></a>
+          </div>
+          <div class="card card-pad">
+            <h3 style="font-size:17px; margin-bottom:16px;">Overall Progress</h3>
+            <div class="flex" style="gap:20px;">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="var(--ink-100)" stroke-width="12"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#g1)" stroke-width="12" stroke-linecap="round"
+                  id="pr-ring" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+                <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#9B6FF2"/><stop offset="100%" stop-color="#6D3AE8"/>
+                </linearGradient></defs>
+                <text x="60" y="56" text-anchor="middle" font-size="22" font-weight="800" fill="var(--ink-900)" font-family="Plus Jakarta Sans" id="pr-text">0%</text>
+                <text x="60" y="74" text-anchor="middle" font-size="10.5" fill="var(--ink-400)" font-family="Inter">Completed</text>
+              </svg>
+              <div style="flex:1;">
+                <div class="flex-between small mb-8"><span class="flex gap-8"><i data-lucide="circle" width="9" height="9" style="color:var(--violet-600); fill:var(--violet-600)"></i>Completed</span><strong id="pr-done">0%</strong></div>
+                <div class="flex-between small mb-16"><span class="flex gap-8"><i data-lucide="circle" width="9" height="9" style="color:var(--ink-100); fill:var(--ink-100)"></i>Remaining</span><strong id="pr-left">100%</strong></div>
+                <a href="courses.html" class="btn btn-secondary btn-sm btn-block">View Progress</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-pad" id="live-classes">
+          <div class="section-head"><h3>Upcoming Live Classes</h3><a href="live-classes.html" class="link-more">View All <i data-lucide="chevron-right" width="14" height="14"></i></a></div>
+          <div id="lc-list"><p class="muted small">Loading…</p></div>
+        </div>
+      </div>
+
+      <div class="section-head mt-32"><h3>My Courses</h3><a href="courses.html" class="link-more">View All <i data-lucide="chevron-right" width="14" height="14"></i></a></div>
+      <div class="grid grid-4" id="mc-grid"><p class="muted small">Loading…</p></div>
+
+      <div class="grid grid-main-side mt-24">
+        <div class="card card-pad" id="internship">
+          <div class="section-head"><h3>Internship Tracker</h3><a href="internship-tracker.html" class="link-more">View Details <i data-lucide="chevron-right" width="14" height="14"></i></a></div>
+          <div id="in-box"><p class="muted small">Loading…</p></div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="section-head"><h3>Skill Coins</h3><a href="rewards.html#history" class="link-more">History</a></div>
+          <div class="card card-pad" style="background:var(--gold-bg); border:none; margin-bottom:14px;">
+            <p class="small" style="color:var(--gold); font-weight:700;">Available Coins</p>
+            <h3 style="font-size:24px; margin:4px 0 12px;">🪙 <span data-bind="coins">0</span></h3>
+            <a href="rewards.html" class="btn btn-primary btn-sm btn-block">Redeem Coins</a>
+          </div>
+          <div id="tx-list"><p class="muted small">Loading…</p></div>
+        </div>
+      </div>
+
+      <div class="grid grid-main-side mt-24">
+        <div class="card card-pad" id="assignments">
+          <div class="section-head"><h3>Recent Assignments</h3><a href="assignments.html" class="link-more">View All <i data-lucide="chevron-right" width="14" height="14"></i></a></div>
+          <div id="as-list"><p class="muted small">Loading…</p></div>
+        </div>
+
+        <div class="card card-pad">
+          <div class="section-head"><h3>Leaderboard</h3>
+            <div class="dropdown" data-dropdown style="position:relative;">
+              <button data-dropdown-trigger class="btn btn-outline btn-sm" id="lb-label">This Week <i data-lucide="chevron-down" width="13" height="13"></i></button>
+              <div data-dropdown-menu class="card" style="display:none; position:absolute; right:0; top:36px; width:140px; z-index:10; padding:6px;">
+                <a href="#" data-lbp="week" class="nav-item" style="color:var(--ink-800); padding:8px 10px;">This Week</a>
+                <a href="#" data-lbp="month" class="nav-item" style="color:var(--ink-800); padding:8px 10px;">This Month</a>
+                <a href="#" data-lbp="all" class="nav-item" style="color:var(--ink-800); padding:8px 10px;">All Time</a>
+              </div>
+            </div>
+          </div>
+          <div id="lb-box"><p class="muted small">Loading…</p></div>
+          <a href="leaderboard.html" class="btn btn-ghost btn-block btn-sm mt-12">View Full Leaderboard <i data-lucide="arrow-right" width="14" height="14"></i></a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+<script>
+  if (Auth.require('student')) {
+    const set = (k, v) => document.querySelectorAll('[data-bind="' + k + '"]').forEach((el) => (el.textContent = v));
+    const $ = (id) => document.getElementById(id);
+    const empty = (m) => '<p class="muted small" style="padding:6px 0;">' + m + '</p>';
+    const fmt = (d) => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+    const fmtS = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short' });
+    const initials = (n) => (n || '?').split(' ').map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+    const redraw = () => { if (window.lucide) lucide.createIcons(); };
+    const fail = (id) => (e) => { $(id).innerHTML = '<p class="small" style="color:#D64545;">' + SE.esc(e.message) + '</p>'; };
+
+    api('/student/dashboard').then((d) => {
+      set('firstName', d.name.split(' ')[0]);
+      set('coins', d.skillCoins.toLocaleString());
+      set('streak', d.learningStreak);
+      set('courses', d.coursesEnrolled);          set('coursesDelta', '+' + d.coursesEnrolledThisMonth + ' this month');
+      set('lessons', d.lessonsCompleted);         set('lessonsDelta', '+' + d.lessonsCompletedThisWeek + ' this week');
+      set('assignments', d.assignmentsDone);      set('assignmentsDelta', '+' + d.assignmentsDoneThisWeek + ' this week');
+    }).catch((e) => console.error('Dashboard load failed:', e.message));
+
+    // Overall progress ring
+    api('/student/progress').then((p) => {
+      const pct = (p && p.completedPercent) || 0;
+      $('pr-ring').setAttribute('stroke-dashoffset', String(314 - (314 * pct) / 100));
+      $('pr-text').textContent = pct + '%';
+      $('pr-done').textContent = pct + '%';
+      $('pr-left').textContent = (100 - pct) + '%';
+    }).catch(() => {});
+
+    // Upcoming live classes (next 3)
+    api('/student/live-classes').then((list) => {
+      const mins = (t) => { const m = /^\s*(\d{1,2}):(\d{2})\s*(am|pm)?/i.exec(t || ''); if (!m) return 0; let h = +m[1]; const ap = (m[3] || '').toLowerCase(); if (ap === 'pm' && h < 12) h += 12; if (ap === 'am' && h === 12) h = 0; return h * 60 + +m[2]; };
+      const endAt = (c) => { const d = new Date(c.date); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() + mins(c.endTime) * 60000; };
+      const up = (list || []).filter((c) => c.status !== 'cancelled' && c.status !== 'completed' && endAt(c) >= Date.now()).sort((a, b) => new Date(a.date) - new Date(b.date) || mins(a.startTime) - mins(b.startTime)).slice(0, 3);
+      $('lc-list').innerHTML = up.length ? up.map((c) => {
+        const d = new Date(c.date);
+        return '<div class="list-row"><div class="list-ico" style="background:var(--violet-50); flex-direction:column; color:var(--violet-700); font-weight:800;"><span style="font-size:10px; line-height:1;">' + d.toLocaleDateString('en-IN', { month: 'short' }).toUpperCase() + '</span><span style="font-size:15px; line-height:1;">' + d.getDate() + '</span></div>'
+          + '<div style="flex:1;"><h5 style="font-size:13.5px; font-weight:700;">' + SE.esc(c.title) + '</h5><p class="small muted">with ' + SE.esc((c.mentor && c.mentor.name) || 'your mentor') + ' · ' + SE.esc(c.startTime) + ' - ' + SE.esc(c.endTime) + '</p></div>'
+          + (c.meetingLink ? '<a href="' + SE.esc(c.meetingLink) + '" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Join</a>' : '') + '</div>';
+      }).join('') : empty('No upcoming live classes.');
+    }).catch(fail('lc-list'));
+
+    // My courses (first 4)
+    api('/student/courses').then((list) => {
+      const g = $('mc-grid');
+      if (!list || !list.length) { g.innerHTML = empty('You are not enrolled in any course yet.'); return; }
+      g.innerHTML = list.slice(0, 4).map((c) => {
+        const thumb = c.thumbnail
+          ? '<div class="course-thumb" style="background:url(' + SE.esc(c.thumbnail.startsWith('/') ? fileUrl(c.thumbnail) : c.thumbnail) + ') center/cover;"></div>'
+          : '<div class="course-thumb" style="background:linear-gradient(150deg,#2a1246,#3a1a5c);"><i data-lucide="book-open" width="46" height="46" style="color:#D4A9FF"></i></div>';
+        return '<a href="course-details.html?id=' + c._id + '" class="card course-card">' + thumb + '<div class="course-body"><h4>' + SE.esc(c.title) + '</h4><p class="meta">' + SE.esc(c.category || '') + '</p>'
+          + '<div class="course-progress-row"><div class="progress-track" style="flex:1;"><div class="progress-fill" style="width:' + c.progressPercent + '%"></div></div><span>' + c.progressPercent + '%</span></div></div></a>';
+      }).join('');
+      redraw();
+    }).catch(fail('mc-grid'));
+
+    // Internship
+    api('/student/internship').then((list) => {
+      const it = list && list[0];
+      if (!it) { $('in-box').innerHTML = empty('No internship assigned yet.'); return; }
+      const STAGES = ['Applied', 'Shortlisted', 'Onboarded', 'In Progress', 'Completed'];
+      const cur = Math.max(STAGES.indexOf(it.currentStage), 0);
+      $('in-box').innerHTML = '<div class="flex gap-12 mb-16"><div class="stat-ico" style="background:var(--blue-bg); width:44px; height:44px;"><i data-lucide="briefcase" style="color:var(--blue)" width="20" height="20"></i></div><div><h5 style="font-size:14px; font-weight:700;">' + SE.esc(it.role) + '</h5><p class="small muted">' + SE.esc(it.company) + '</p></div></div><div class="timeline">'
+        + STAGES.map((st, i) => {
+          const d = it.stageDates && it.stageDates[st];
+          const done = i < cur || (i === cur && st === 'Completed');
+          return '<div class="tl-step ' + (done ? 'done' : i === cur ? 'current' : '') + '"><div class="tl-dot">' + (done ? '<i data-lucide="check" width="14" height="14"></i>' : '') + '</div><h5>' + st + '</h5><p>' + (d ? fmtS(d) : '&mdash;') + '</p></div>';
+        }).join('') + '</div>';
+      redraw();
+    }).catch(fail('in-box'));
+
+    // Recent coin activity
+    api('/student/skill-coins?limit=4').then((r) => {
+      const tx = (r && r.transactions) || [];
+      $('tx-list').innerHTML = tx.length ? tx.map((t) => '<div class="flex-between small mb-8"><span class="muted">' + SE.esc(t.reason) + '</span><strong style="color:' + (t.type === 'earn' ? 'var(--green)' : '#D64545') + '">' + (t.type === 'earn' ? '+' : '-') + t.amount + '</strong></div>').join('') : empty('No coin activity yet.');
+    }).catch(fail('tx-list'));
+
+    // Recent assignments (next 3 due)
+    api('/student/assignments').then((list) => {
+      const a = (list || []).slice(0, 3);
+      $('as-list').innerHTML = a.length ? a.map((x) => {
+        const done = x.submissionStatus !== 'Pending';
+        return '<a class="list-row" href="assignment-details.html?id=' + x._id + '"><div class="list-ico" style="background:' + (done ? 'var(--blue-bg)' : 'var(--gold-bg)') + ';"><i data-lucide="file-code-2" style="color:' + (done ? 'var(--blue)' : 'var(--gold)') + '" width="19" height="19"></i></div>'
+          + '<div style="flex:1;"><h5 style="font-size:13.5px; font-weight:700;">' + SE.esc(x.title) + '</h5><p class="small muted">Due: ' + fmt(x.dueDate) + '</p></div><span class="tag ' + (done ? 'tag-green' : 'tag-gold') + '">' + SE.esc(x.submissionStatus) + '</span></a>';
+      }).join('') : empty('No assignments yet.');
+      redraw();
+    }).catch(fail('as-list'));
+
+    // Leaderboard
+    const me = Auth.user && Auth.user._id;
+    const lbNames = { week: 'This Week', month: 'This Month', all: 'All Time' };
+    function loadLb(period) {
+      api('/student/leaderboard?period=' + period + '&limit=5').then((rows) => {
+        rows = rows || [];
+        $('lb-box').innerHTML = rows.length ? rows.map((r, i) => {
+          const pts = period === 'all' ? r.skillCoins : r.periodCoins;
+          const av = r.avatar ? '<img src="' + SE.esc(r.avatar.startsWith('/') ? fileUrl(r.avatar) : r.avatar) + '" alt="">' : '<span class="avatar" style="width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;background:var(--violet-50);color:var(--violet-700);font-size:12px;font-weight:700;border-radius:50%;">' + SE.esc(initials(r.name)) + '</span>';
+          return '<div class="lb-row"><span class="lb-rank ' + (i < 3 ? 'top' + (i + 1) : '') + '">' + (i + 1) + '</span>' + av + '<span class="n">' + SE.esc(r.name) + (String(r._id) === String(me) ? ' (You)' : '') + '</span><span class="xp">🪙 ' + Number(pts || 0).toLocaleString() + '</span></div>';
+        }).join('') : empty('No coins earned in this period yet.');
+      }).catch(fail('lb-box'));
+    }
+    loadLb('week');
+    document.querySelectorAll('[data-lbp]').forEach((a) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      $('lb-label').firstChild.textContent = lbNames[a.dataset.lbp] + ' ';
+      loadLb(a.dataset.lbp);
+      document.querySelector('[data-dropdown-menu]').style.display = 'none';
+    }));
+  }
+</script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

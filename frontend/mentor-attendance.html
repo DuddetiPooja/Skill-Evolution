@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Attendance · Mentor · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('mentor');</script>
+</head>
+<body>
+<div id="page" style="display:none;">
+
+  <div class="mb-16 fade-up"><h2 style="font-size:22px;">Attendance</h2><p class="muted small">Mark who attended each class session.</p></div>
+  <div class="field" style="max-width:360px; margin-bottom:20px;"><label for="course">Course</label><select id="course"></select></div>
+  <div class="grid grid-main-side">
+    <form id="att-form" class="card card-pad">
+      <div class="grid grid-2" style="gap:12px;">
+        <div class="field"><label for="date">Date</label><input id="date" type="date" required></div>
+        <div class="field"><label for="title">Session title</label><input id="title" type="text" placeholder="e.g. React Hooks – live class"></div></div>
+      <div class="flex-between" style="margin-bottom:6px;"><h3 style="font-size:16px;">Students</h3><button type="button" class="btn btn-outline btn-sm" id="mark-all">Mark all present</button></div>
+      <div id="student-rows"></div>
+      <button class="btn btn-primary btn-block mt-16" id="save-btn" type="submit" style="margin-top:16px;">Save attendance</button>
+    </form>
+    <div class="card card-pad"><div class="section-head"><h3>Past sessions</h3></div><div id="history"></div></div>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/mentor.js"></script>
+<script>MT.mount('attendance');</script>
+<script src="js/main.js"></script>
+<script src="js/mentor-attendance.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

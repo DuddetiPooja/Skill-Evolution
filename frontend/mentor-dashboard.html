@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard · Mentor · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('mentor');</script>
+</head>
+<body>
+<div id="page" style="display:none;">
+
+  <div class="mb-16 fade-up"><h2 style="font-size:22px;">Mentor Dashboard</h2><p class="muted small">Your courses, students and what needs your attention.</p></div>
+  <div class="grid grid-4" id="stat-grid"><p class="muted small">Loading…</p></div>
+  <div class="grid grid-main-side mt-24">
+    <div class="card card-pad"><div class="section-head"><h3>My Courses</h3></div><div id="course-list"></div></div>
+    <div class="card card-pad"><div class="section-head"><h3>Quick actions</h3></div>
+      <a class="list-row" href="mentor-content.html"><div class="list-ico" style="background:var(--violet-50);"><i data-lucide="upload" style="color:var(--violet-600)" width="19" height="19"></i></div><div style="flex:1;"><h5 style="font-size:13.5px;font-weight:700;">Upload video or notes</h5></div></a>
+      <a class="list-row" href="mentor-assignments.html"><div class="list-ico" style="background:var(--gold-bg);"><i data-lucide="clipboard-check" style="color:var(--gold)" width="19" height="19"></i></div><div style="flex:1;"><h5 style="font-size:13.5px;font-weight:700;">Review submissions</h5><p class="small muted"><span id="assign-count">0</span> assignments created</p></div></a>
+      <a class="list-row" href="mentor-attendance.html"><div class="list-ico" style="background:var(--green-bg);"><i data-lucide="calendar-check" style="color:var(--green)" width="19" height="19"></i></div><div style="flex:1;"><h5 style="font-size:13.5px;font-weight:700;">Mark attendance</h5></div></a>
+      <a class="list-row" href="mentor-reports.html"><div class="list-ico" style="background:var(--blue-bg);"><i data-lucide="bar-chart-3" style="color:var(--blue)" width="19" height="19"></i></div><div style="flex:1;"><h5 style="font-size:13.5px;font-weight:700;">Student reports</h5></div></a>
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/mentor.js"></script>
+<script>MT.mount('dashboard');</script>
+<script src="js/main.js"></script>
+<script src="js/mentor-dashboard.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

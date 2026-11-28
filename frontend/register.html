@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-shell">
+  <div class="auth-side">
+    <a href="index.html" class="brand" style="padding:0;">
+      <span class="brand-mark"><i data-lucide="layers" style="color:#fff" width="20" height="20"></i></span>
+      <span><div class="brand-name">Skill Evolution</div><div class="brand-tag">Learn &bull; Grow &bull; Succeed</div></span>
+    </a>
+    <p class="auth-quote">"12 day streak, 8 courses enrolled, and my first internship offer &mdash; all from one dashboard."</p>
+    <div class="flex gap-10" style="position:relative; z-index:1;">
+      <img src="https://i.pravatar.cc/80?img=47" class="avatar" style="width:38px;height:38px; border:2px solid rgba(255,255,255,.4);">
+      <div><h5 style="font-size:13.5px;">Manisha Patel</h5><p class="small" style="color:rgba(255,255,255,.6);">Web Development Track</p></div>
+    </div>
+  </div>
+  <div class="auth-form-wrap">
+    <div class="auth-card fade-up">
+
+      <button class="icon-btn mb-24" data-theme-toggle aria-label="Toggle dark mode"></button>
+      <h2 style="font-size:26px; margin-bottom:6px;">Create your account ✨</h2>
+      <p class="muted mb-24">Start your learning streak today &mdash; it's free.</p>
+      <form id="registerForm">
+        <p id="formError" class="small" style="color:#D64545; display:none; margin-bottom:12px;"></p>
+        <div class="field">
+          <label for="name">Full name</label>
+          <div class="input-icon-wrap"><i data-lucide="user" width="17" height="17"></i><input id="name" type="text" placeholder="Manisha Patel" required></div>
+        </div>
+        <div class="field">
+          <label for="remail">Email address</label>
+          <div class="input-icon-wrap"><i data-lucide="mail" width="17" height="17"></i><input id="remail" type="email" placeholder="you@example.com" required></div>
+        </div>
+        <div class="field">
+          <label for="rpass">Password</label>
+          <div class="input-icon-wrap">
+            <i data-lucide="lock" width="17" height="17"></i>
+            <input id="rpass" type="password" placeholder="At least 8 characters" required>
+            <button type="button" class="toggle-eye" data-toggle-password="#rpass" aria-label="Show password"><i data-lucide="eye" width="17" height="17"></i></button>
+          </div>
+          <span class="field-hint">Use 8+ characters with a mix of letters and numbers.</span>
+        </div>
+        <label class="flex gap-8 small mb-24"><input type="checkbox" required> I agree to the <a href="#" style="color:var(--violet-600); font-weight:700; margin-left:3px;">Terms</a>&nbsp;&amp;&nbsp;<a href="#" style="color:var(--violet-600); font-weight:700;">Privacy Policy</a></label>
+        <button type="submit" id="submitBtn" class="btn btn-primary btn-block">Create Account</button>
+      </form>
+      <p class="small center mt-24">Already have an account? <a href="login.html" style="color:var(--violet-600); font-weight:700; margin-left:4px;">Log in</a></p>
+
+    </div>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+<script src="js/api.js"></script>
+<script>
+  document.getElementById('registerForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = document.getElementById('formError'), btn = document.getElementById('submitBtn');
+    err.style.display = 'none'; btn.disabled = true; btn.textContent = 'Creating...';
+    try {
+      const data = await api('/auth/register', { method: 'POST', body: {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('remail').value.trim(),
+        password: document.getElementById('rpass').value } });
+      Auth.save(data);
+      window.location.href = Auth.nextPage();
+    } catch (ex) {
+      err.textContent = ex.message; err.style.display = 'block';
+      btn.disabled = false; btn.textContent = 'Create Account';
+    }
+  });
+</script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

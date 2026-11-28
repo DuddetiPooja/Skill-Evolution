@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignments · Mentor · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('mentor');</script>
+</head>
+<body>
+<div id="page" style="display:none;">
+
+  <div class="flex-between mb-16 fade-up" style="flex-wrap:wrap; gap:12px;">
+    <div><h2 style="font-size:22px;">Assignments</h2><p class="muted small">Create assignments and review what students submit.</p></div>
+    <button class="btn btn-primary" id="new-btn"><i data-lucide="plus" width="15" height="15"></i> New assignment</button></div>
+  <div class="grid grid-3" id="assign-list"><p class="muted small">Loading…</p></div>
+
+  <div class="modal-overlay" id="create-modal"><div class="modal-box" style="position:relative;">
+    <button class="icon-btn modal-close" data-close style="width:36px;height:36px;" aria-label="Close"><i data-lucide="x" width="16" height="16"></i></button>
+    <h3 style="font-size:18px; margin-bottom:16px;">New assignment</h3>
+    <form id="create-form">
+      <div class="field"><label>Course</label><select name="courseId" id="c-course" required></select></div>
+      <div class="field"><label>Title</label><input name="title" type="text" required></div>
+      <div class="field"><label>Description</label><textarea name="description" rows="3"></textarea></div>
+      <div class="field"><label>Due date</label><input name="dueDate" type="datetime-local" required></div>
+      <div class="grid grid-2" style="gap:12px;"><div class="field"><label>Max marks</label><input name="maxMarks" type="number" min="1" value="100"></div>
+        <div class="field"><label>Coins on approval</label><input name="skillCoinsReward" type="number" min="0" value="30"></div></div>
+      <div class="field"><label>Attachment (optional)</label><input name="attachment" type="file"></div>
+      <button class="btn btn-primary btn-block" id="create-btn" type="submit">Create assignment</button>
+    </form></div></div>
+
+  <div class="modal-overlay" id="review-modal"><div class="modal-box" style="position:relative; max-width:640px;">
+    <button class="icon-btn modal-close" data-close style="width:36px;height:36px;" aria-label="Close"><i data-lucide="x" width="16" height="16"></i></button>
+    <h3 style="font-size:18px; margin-bottom:4px;">Submissions</h3><p class="small muted" id="review-title" style="margin-bottom:16px;"></p>
+    <div id="review-body"></div></div></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/mentor.js"></script>
+<script>MT.mount('assignments');</script>
+<script src="js/main.js"></script>
+<script src="js/mentor-assignments.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

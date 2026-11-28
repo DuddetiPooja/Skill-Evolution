@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Videos & Notes · Mentor · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('mentor');</script>
+</head>
+<body>
+<div id="page" style="display:none;">
+
+  <div class="mb-16 fade-up"><h2 style="font-size:22px;">Videos &amp; Notes</h2><p class="muted small">Upload lessons for your students and manage what is already published.</p></div>
+  <div class="field" style="max-width:360px; margin-bottom:20px;"><label for="course">Course</label><select id="course"></select></div>
+  <div class="grid grid-2">
+    <div class="card card-pad"><h3 style="font-size:16px; margin-bottom:14px;">Upload a video</h3>
+      <form id="video-form">
+        <div class="field"><label>Title</label><input name="title" type="text" required placeholder="e.g. Introduction to React Hooks"></div>
+        <div class="field"><label>Video file</label><input type="file" accept=".mp4,.mov,.avi,.mkv,.webm" required><span class="field-hint">mp4, mov, avi, mkv or webm</span></div>
+        <div class="field"><label>Lesson order</label><input name="order" type="number" min="0" value="0"></div>
+        <div id="video-bar" class="progress-track" style="display:none; margin-bottom:12px;"><div id="video-fill" class="progress-fill" style="width:0%;"></div></div>
+        <button class="btn btn-primary btn-block" id="video-btn" type="submit">Upload video</button>
+      </form></div>
+    <div class="card card-pad"><h3 style="font-size:16px; margin-bottom:14px;">Upload notes</h3>
+      <form id="note-form">
+        <div class="field"><label>Title</label><input name="title" type="text" required placeholder="e.g. React Hooks cheat sheet"></div>
+        <div class="field"><label>Document</label><input type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" required><span class="field-hint">pdf, doc, docx, ppt, pptx or txt</span></div>
+        <div class="field"><label>Lesson order</label><input name="order" type="number" min="0" value="0"></div>
+        <div id="note-bar" class="progress-track" style="display:none; margin-bottom:12px;"><div id="note-fill" class="progress-fill" style="width:0%;"></div></div>
+        <button class="btn btn-primary btn-block" id="note-btn" type="submit">Upload notes</button>
+      </form></div>
+  </div>
+  <div class="card card-pad mt-24"><div class="section-head"><h3>Course lessons</h3></div><div id="lesson-list"></div></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/mentor.js"></script>
+<script>MT.mount('content');</script>
+<script src="js/main.js"></script>
+<script src="js/mentor-content.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

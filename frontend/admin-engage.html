@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Announcements &amp; Live · Admin · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/api.js"></script>
+<script>Auth.require('admin');</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+      <a href="admin-dashboard.html" class="brand">
+        <span class="brand-mark"><i data-lucide="layers" style="color:#fff" width="22" height="22"></i></span>
+        <span>
+          <div class="brand-name">Skill Evolution</div>
+          <div class="brand-tag">Admin Console</div>
+        </span>
+      </a>
+      <nav class="nav-group">
+      <a href="admin-dashboard.html" class="nav-item"><i data-lucide="layout-dashboard"></i><span class="nav-label">Dashboard</span></a>
+      <a href="admin-people.html" class="nav-item"><i data-lucide="users"></i><span class="nav-label">People</span></a>
+      <a href="admin-courses.html" class="nav-item"><i data-lucide="book-open"></i><span class="nav-label">Courses</span></a>
+      <a href="admin-money.html" class="nav-item"><i data-lucide="coins"></i><span class="nav-label">Coins &amp; Certificates</span></a>
+      <a href="admin-internships.html" class="nav-item"><i data-lucide="briefcase"></i><span class="nav-label">Internships</span></a>
+      <a href="admin-engage.html" class="nav-item active"><i data-lucide="megaphone"></i><span class="nav-label">Announcements &amp; Live</span></a>
+      <a href="admin-reports.html" class="nav-item"><i data-lucide="bar-chart-3"></i><span class="nav-label">Reports</span></a>
+      </nav>
+    </aside>
+    <div class="scrim" data-menu-toggle></div>
+  <div class="main">
+    <header class="topbar">
+        <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="topbar-spacer"></div>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <div class="profile-chip">
+          <div class="avatar" style="width:40px;height:40px;border-radius:50%;background:var(--violet-600);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">A</div>
+          <span>
+            <div class="name">Hi, Admin</div>
+            <div class="role">Administrator</div>
+          </span>
+        </div>
+      </header>
+    <main class="content" id="adminRoot"><p class="muted small">Loading...</p></main>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/admin-engage.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

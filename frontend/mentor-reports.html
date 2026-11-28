@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Reports · Mentor · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('mentor');</script>
+</head>
+<body>
+<div id="page" style="display:none;">
+
+  <div class="mb-16 fade-up"><h2 style="font-size:22px;">Student Reports</h2><p class="muted small">Assignments, marks and attendance for every student in a course.</p></div>
+  <div class="field" style="max-width:360px; margin-bottom:20px;"><label for="course">Course</label><select id="course"></select></div>
+  <div class="card card-pad"><div id="summary" style="margin-bottom:10px;"></div><div id="report-body"></div></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/mentor.js"></script>
+<script>MT.mount('reports');</script>
+<script src="js/main.js"></script>
+<script src="js/mentor-reports.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

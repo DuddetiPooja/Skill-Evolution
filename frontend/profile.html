@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('student');</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i data-lucide="layers" style="color:#fff" width="22" height="22"></i></span>
+        <span>
+          <div class="brand-name">Skill Evolution</div>
+          <div class="brand-tag">Learn &bull; Grow &bull; Succeed</div>
+        </span>
+      </a>
+      <nav class="nav-group">
+      <a href="dashboard.html" class="nav-item"><i data-lucide="layout-dashboard"></i><span class="nav-label">Dashboard</span></a>
+      <a href="courses.html" class="nav-item"><i data-lucide="book-open"></i><span class="nav-label">My Courses</span></a>
+      <a href="live-classes.html" class="nav-item"><i data-lucide="video"></i><span class="nav-label">Live Classes</span></a>
+      <a href="assignments.html" class="nav-item"><i data-lucide="clipboard-list"></i><span class="nav-label">Assignments</span></a>
+      <a href="quiz.html" class="nav-item"><i data-lucide="check-square"></i><span class="nav-label">Quizzes</span></a>
+      <a href="notes.html" class="nav-item"><i data-lucide="file-text"></i><span class="nav-label">Notes & Resources</span></a>
+      <a href="attendance.html" class="nav-item"><i data-lucide="calendar-check"></i><span class="nav-label">Attendance</span></a>
+      <a href="internship-tracker.html" class="nav-item"><i data-lucide="briefcase"></i><span class="nav-label">Internship Tracker</span></a>
+      <a href="certificates.html" class="nav-item"><i data-lucide="award"></i><span class="nav-label">Certificates</span></a>
+      <a href="rewards.html" class="nav-item"><i data-lucide="coins"></i><span class="nav-label">Rewards &amp; Coins</span></a>
+      <a href="ai-mentor.html" class="nav-item"><i data-lucide="bot"></i><span class="nav-label">AI Mentor</span></a>
+      <a href="leaderboard.html" class="nav-item"><i data-lucide="trophy"></i><span class="nav-label">Leaderboard</span></a>
+      <a href="announcements.html" class="nav-item"><i data-lucide="megaphone"></i><span class="nav-label">Announcements</span></a>
+      <a href="career-path.html" class="nav-item"><i data-lucide="compass"></i><span class="nav-label">Career Path</span></a>
+      <a href="#" data-open-notifications class="nav-item"><i data-lucide="bell"></i><span class="nav-label">Notifications</span><span class="nav-badge">3</span></a>
+      <a href="announcements.html#calendar" class="nav-item"><i data-lucide="calendar"></i><span class="nav-label">Calendar</span></a>
+      <a href="profile.html" class="nav-item active"><i data-lucide="user"></i><span class="nav-label">Profile</span></a>
+      <a href="settings.html" class="nav-item"><i data-lucide="settings"></i><span class="nav-label">Settings</span></a>
+      </nav>
+    </aside>
+    <div class="scrim" data-menu-toggle></div>
+  <div class="main">
+    <header class="topbar">
+        <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="search-bar">
+          <i data-lucide="search" width="17" height="17"></i>
+          <input type="text" placeholder="Search courses, lessons, notes...">
+        </div>
+        <div class="topbar-spacer"></div>
+        <a href="rewards.html" class="coin-pill">
+          <span class="coin-ico"><i data-lucide="coins" width="14" height="14" style="color:#fff"></i></span>
+          <span>SE Coins</span> 1,250
+        </a>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot"></span></button>
+        <div class="dropdown" data-dropdown style="position:relative;">
+          <a href="profile.html" class="profile-chip">
+            <img src="https://i.pravatar.cc/80?img=47" alt="Manisha's avatar" class="avatar">
+            <span>
+              <div class="name">Hi, Manisha</div>
+              <div class="role">Student</div>
+            </span>
+            <i data-lucide="chevron-down" width="15" height="15"></i>
+          </a>
+        </div>
+      </header>
+    <main class="content">
+
+      <div class="card card-pad fade-up" style="background:linear-gradient(120deg, var(--violet-600), var(--violet-700)); border:none;">
+        <div class="flex gap-20">
+          <img src="https://i.pravatar.cc/160?img=47" class="avatar" style="width:88px; height:88px; border:3px solid rgba(255,255,255,.5);">
+          <div style="flex:1; color:#fff;">
+            <div class="flex-between">
+              <div>
+                <h2 style="font-size:22px;" data-bind="name">&nbsp;</h2>
+                <p style="color:rgba(255,255,255,.75); font-size:13.5px; margin-top:4px;">Student &middot; Joined <span data-bind="joined">&mdash;</span></p>
+              </div>
+              <button class="btn" style="background:#fff; color:var(--violet-700);" onclick="location.href='settings.html'"><i data-lucide="pencil" width="15" height="15"></i> Edit Profile</button>
+            </div>
+            <div class="flex gap-24 mt-20">
+              <span class="flex gap-8 small" style="color:rgba(255,255,255,.85);"><i data-lucide="mail" width="15" height="15"></i> <span data-bind="email">&mdash;</span></span>
+              <span class="flex gap-8 small" style="color:rgba(255,255,255,.85);"><i data-lucide="flame" width="15" height="15"></i> <span data-bind="streak">0</span> day streak</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-4 mt-24">
+        <div class="card stat-card"><div class="stat-ico" style="background:var(--violet-50);"><i data-lucide="book-open" style="color:var(--violet-600)"></i></div><div><p>Courses</p><h4 data-bind="courses">0</h4></div></div>
+        <div class="card stat-card"><div class="stat-ico" style="background:var(--green-bg);"><i data-lucide="award" style="color:var(--green)"></i></div><div><p>Certificates</p><h4 data-bind="certs">0</h4></div></div>
+        <div class="card stat-card"><div class="stat-ico" style="background:var(--gold-bg);"><i data-lucide="coins" style="color:var(--gold)"></i></div><div><p>SE Coins</p><h4 data-bind="coins">0</h4></div></div>
+        <div class="card stat-card"><div class="stat-ico" style="background:var(--blue-bg);"><i data-lucide="trophy" style="color:var(--blue)"></i></div><div><p>Leaderboard Rank</p><h4 data-bind="rank">&mdash;</h4></div></div>
+      </div>
+
+      <div class="grid grid-main-side mt-24">
+        <div class="card card-pad">
+          <h3 style="font-size:17px; margin-bottom:16px;">About</h3>
+          <p class="small muted" style="line-height:1.7;" data-bind="bio">No bio yet.</p>
+          <div class="mt-24"><p class="small muted mb-8">Learning Since</p><p style="font-weight:700; font-size:14px;" data-bind="joinedLong">&mdash;</p></div>
+        </div>
+        <div class="card card-pad">
+          <h3 style="font-size:17px; margin-bottom:16px;">Activity</h3>
+          <div id="activity"><p class="small muted">Loading...</p></div>
+        </div>
+      </div>
+
+      <div class="section-head mt-32" id="certificates"><h3>Certificates</h3><a href="certificates.html" class="link-more">View All <i data-lucide="chevron-right" width="14" height="14"></i></a></div>
+      <div class="grid grid-3" id="certGrid"><p class="small muted">Loading...</p></div>
+    </main>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+<script>
+  const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const set = (k, v) => document.querySelectorAll('[data-bind="' + k + '"]').forEach((el) => (el.textContent = v));
+  const fmt = (d, o) => new Date(d).toLocaleDateString('en-IN', o);
+
+  Promise.allSettled([
+    api('/auth/me'), api('/student/dashboard'), api('/student/certificates'),
+    api('/student/notifications'), api('/student/leaderboard?limit=100'),
+  ]).then(([me, dash, certs, notes, board]) => {
+    if (me.status === 'fulfilled') {
+      const u = me.value;
+      set('name', u.name); set('email', u.email); set('streak', u.learningStreak || 0);
+      set('coins', (u.skillCoins || 0).toLocaleString());
+      set('bio', u.bio || 'No bio yet.');
+      set('joined', fmt(u.createdAt, { month: 'short', year: 'numeric' }));
+      set('joinedLong', fmt(u.createdAt, { day: 'numeric', month: 'long', year: 'numeric' }));
+      if (board.status === 'fulfilled') {
+        const i = board.value.findIndex((s) => s._id === u._id);
+        set('rank', i >= 0 ? '#' + (i + 1) : '\u2014');
+      }
+    }
+    if (dash.status === 'fulfilled') set('courses', dash.value.coursesEnrolled);
+
+    const grid = document.getElementById('certGrid');
+    if (certs.status === 'fulfilled') {
+      set('certs', certs.value.length);
+      grid.outerHTML = certs.value.length ? '<div class="grid grid-3">' + certs.value.map((c) => `
+        <div class="card card-pad" style="text-align:center;">
+          <div class="stat-ico" style="background:var(--violet-50); margin:0 auto 14px;"><i data-lucide="award" style="color:var(--violet-600)"></i></div>
+          <h5 style="font-size:13.5px; font-weight:700;">${esc(c.course && c.course.title)}</h5>
+          <p class="small muted mt-8">Issued ${fmt(c.issuedAt, { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+          ${c.fileUrl ? `<a class="btn btn-outline btn-sm btn-block mt-16" href="${fileUrl(c.fileUrl)}" target="_blank">Download</a>` : ''}
+        </div>`).join('') + '</div>' : '<p class="small muted">No certificates yet. Complete a course to earn one.</p>';
+    } else grid.innerHTML = '<p class="small muted">Could not load certificates.</p>';
+
+    const act = document.getElementById('activity');
+    if (notes.status === 'fulfilled' && notes.value.length) {
+      act.innerHTML = notes.value.slice(0, 5).map((n) => `
+        <div class="list-row"><div class="list-ico" style="background:var(--violet-50);"><i data-lucide="bell" style="color:var(--violet-600)" width="16" height="16"></i></div>
+        <div><h5 style="font-size:13px; font-weight:700;">${esc(n.title)}</h5><p class="small muted">${esc(n.message)} &middot; ${fmt(n.createdAt, { day: 'numeric', month: 'short' })}</p></div></div>`).join('');
+    } else act.innerHTML = '<p class="small muted">No recent activity.</p>';
+    lucide.createIcons();
+  });
+</script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

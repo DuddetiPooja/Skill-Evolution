@@ -1,0 +1,167 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('student');</script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+      <a href="index.html" class="brand">
+        <span class="brand-mark"><i data-lucide="layers" style="color:#fff" width="22" height="22"></i></span>
+        <span>
+          <div class="brand-name">Skill Evolution</div>
+          <div class="brand-tag">Learn &bull; Grow &bull; Succeed</div>
+        </span>
+      </a>
+      <nav class="nav-group">
+      <a href="dashboard.html" class="nav-item"><i data-lucide="layout-dashboard"></i><span class="nav-label">Dashboard</span></a>
+      <a href="courses.html" class="nav-item"><i data-lucide="book-open"></i><span class="nav-label">My Courses</span></a>
+      <a href="live-classes.html" class="nav-item"><i data-lucide="video"></i><span class="nav-label">Live Classes</span></a>
+      <a href="assignments.html" class="nav-item"><i data-lucide="clipboard-list"></i><span class="nav-label">Assignments</span></a>
+      <a href="quiz.html" class="nav-item"><i data-lucide="check-square"></i><span class="nav-label">Quizzes</span></a>
+      <a href="notes.html" class="nav-item"><i data-lucide="file-text"></i><span class="nav-label">Notes & Resources</span></a>
+      <a href="attendance.html" class="nav-item"><i data-lucide="calendar-check"></i><span class="nav-label">Attendance</span></a>
+      <a href="internship-tracker.html" class="nav-item"><i data-lucide="briefcase"></i><span class="nav-label">Internship Tracker</span></a>
+      <a href="certificates.html" class="nav-item"><i data-lucide="award"></i><span class="nav-label">Certificates</span></a>
+      <a href="rewards.html" class="nav-item"><i data-lucide="coins"></i><span class="nav-label">Rewards &amp; Coins</span></a>
+      <a href="ai-mentor.html" class="nav-item"><i data-lucide="bot"></i><span class="nav-label">AI Mentor</span></a>
+      <a href="leaderboard.html" class="nav-item"><i data-lucide="trophy"></i><span class="nav-label">Leaderboard</span></a>
+      <a href="announcements.html" class="nav-item"><i data-lucide="megaphone"></i><span class="nav-label">Announcements</span></a>
+      <a href="career-path.html" class="nav-item"><i data-lucide="compass"></i><span class="nav-label">Career Path</span></a>
+      <a href="#" data-open-notifications class="nav-item"><i data-lucide="bell"></i><span class="nav-label">Notifications</span><span class="nav-badge">3</span></a>
+      <a href="announcements.html#calendar" class="nav-item"><i data-lucide="calendar"></i><span class="nav-label">Calendar</span></a>
+      <a href="profile.html" class="nav-item"><i data-lucide="user"></i><span class="nav-label">Profile</span></a>
+      <a href="settings.html" class="nav-item active"><i data-lucide="settings"></i><span class="nav-label">Settings</span></a>
+      </nav>
+    </aside>
+    <div class="scrim" data-menu-toggle></div>
+  <div class="main">
+    <header class="topbar">
+        <button class="icon-btn menu-toggle" data-menu-toggle aria-label="Open menu"><i data-lucide="menu"></i></button>
+        <div class="search-bar">
+          <i data-lucide="search" width="17" height="17"></i>
+          <input type="text" placeholder="Search courses, lessons, notes...">
+        </div>
+        <div class="topbar-spacer"></div>
+        <a href="rewards.html" class="coin-pill">
+          <span class="coin-ico"><i data-lucide="coins" width="14" height="14" style="color:#fff"></i></span>
+          <span>SE Coins</span> 1,250
+        </a>
+        <button class="icon-btn" data-theme-toggle aria-label="Toggle dark mode"></button>
+        <button class="icon-btn" aria-label="Notifications"><i data-lucide="bell"></i><span class="dot"></span></button>
+        <div class="dropdown" data-dropdown style="position:relative;">
+          <a href="profile.html" class="profile-chip">
+            <img src="https://i.pravatar.cc/80?img=47" alt="Manisha's avatar" class="avatar">
+            <span>
+              <div class="name">Hi, Manisha</div>
+              <div class="role">Student</div>
+            </span>
+            <i data-lucide="chevron-down" width="15" height="15"></i>
+          </a>
+        </div>
+      </header>
+    <main class="content">
+
+      <h2 style="font-size:22px;" class="mb-16 fade-up">Settings</h2>
+      <div class="grid grid-main-side">
+        <div>
+          <div class="card card-pad mb-20">
+            <h3 style="font-size:16px; margin-bottom:18px;">Account</h3>
+            <div class="flex gap-16 mb-20">
+              <img src="https://i.pravatar.cc/120?img=47" class="avatar" style="width:64px; height:64px;">
+              <div><button class="btn btn-outline btn-sm">Change Photo</button><p class="small muted mt-8">JPG or PNG, max 2MB</p></div>
+            </div>
+            <div class="grid grid-2 gap-16">
+              <div class="field"><label>Full Name</label><input type="text" id="setName"></div>
+              <div class="field"><label>Email Address</label><input type="email" id="setEmail" readonly style="opacity:.7; cursor:not-allowed;"></div>
+              <div class="field"><label>Phone Number</label><input type="tel" id="setPhone" placeholder="+91 98765 43210"></div>
+            </div>
+            <button class="btn btn-primary btn-sm" id="saveProfile">Save Changes</button>
+            <p class="small mt-8" id="profileMsg"></p>
+          </div>
+
+          <div class="card card-pad mb-20">
+            <h3 style="font-size:16px; margin-bottom:18px;">Password &amp; Security</h3>
+            <div class="grid grid-2 gap-16">
+              <div class="field"><label>Current Password</label><input type="password" id="curPass" placeholder="••••••••"></div>
+              <div class="field"><label>New Password</label><input type="password" id="newPass" placeholder="At least 6 characters"></div>
+            </div>
+            <button class="btn btn-outline btn-sm" id="updatePass">Update Password</button>
+            <p class="small mt-8" id="passMsg"></p>
+            <div class="flex-between mt-24" style="padding-top:20px; border-top:1px solid var(--border);">
+              <div><h5 style="font-size:13.5px; font-weight:700;">Two-Factor Authentication</h5><p class="small muted mt-4">Add an extra layer of security to your account.</p></div>
+              <div class="switch"></div>
+            </div>
+          </div>
+
+          <div class="card card-pad">
+            <h3 style="font-size:16px; margin-bottom:18px;">Notifications</h3>
+            <div class="flex-between mb-16"><div><h5 style="font-size:13.5px; font-weight:700;">Live class reminders</h5><p class="small muted mt-4">Get notified 15 minutes before class starts.</p></div><div class="switch on"></div></div>
+            <div class="flex-between mb-16"><div><h5 style="font-size:13.5px; font-weight:700;">Assignment deadlines</h5><p class="small muted mt-4">Reminders for upcoming due dates.</p></div><div class="switch on"></div></div>
+            <div class="flex-between mb-16"><div><h5 style="font-size:13.5px; font-weight:700;">AI Mentor suggestions</h5><p class="small muted mt-4">Proactive tips based on your progress.</p></div><div class="switch"></div></div>
+            <div class="flex-between"><div><h5 style="font-size:13.5px; font-weight:700;">Weekly progress email</h5><p class="small muted mt-4">A Sunday summary of your learning week.</p></div><div class="switch on"></div></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card card-pad mb-20">
+            <h3 style="font-size:16px; margin-bottom:16px;">Appearance</h3>
+            <div class="flex-between"><div><h5 style="font-size:13.5px; font-weight:700;">Dark Mode</h5><p class="small muted mt-4">Easier on the eyes at night.</p></div><div class="switch" data-theme-switch></div></div>
+          </div>
+
+          <div class="card card-pad">
+            <h3 style="font-size:16px; margin-bottom:14px; color:var(--red);">Danger Zone</h3>
+            <p class="small muted mb-16">Deactivating your account pauses your streak and hides your profile from the leaderboard.</p>
+            <button class="btn btn-outline btn-sm btn-block" style="color:var(--red); border-color:var(--red-bg);">Deactivate Account</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+<script>
+  const msg = (id, text, ok) => { const el = document.getElementById(id); el.textContent = text; el.style.color = ok ? '#1F9D62' : '#D64545'; };
+  api('/auth/me').then((me) => {
+    document.getElementById('setName').value = me.name || '';
+    document.getElementById('setEmail').value = me.email || '';
+    document.getElementById('setPhone').value = me.phone || '';
+  }).catch((e) => msg('profileMsg', e.message, false));
+
+  document.getElementById('saveProfile').addEventListener('click', async () => {
+    const name = document.getElementById('setName').value.trim();
+    if (!name) return msg('profileMsg', 'Name cannot be empty', false);
+    try {
+      const me = await api('/auth/me', { method: 'PUT', body: { name, phone: document.getElementById('setPhone').value.trim() } });
+      Auth.save({ ...Auth.user, name: me.name, token: Auth.token });
+      document.querySelectorAll('.profile-chip .name').forEach((el) => (el.textContent = 'Hi, ' + me.name.split(' ')[0]));
+      msg('profileMsg', 'Profile saved', true);
+    } catch (e) { msg('profileMsg', e.message, false); }
+  });
+
+  document.getElementById('updatePass').addEventListener('click', async () => {
+    const currentPassword = document.getElementById('curPass').value, newPassword = document.getElementById('newPass').value;
+    if (!currentPassword || !newPassword) return msg('passMsg', 'Fill both password fields', false);
+    try {
+      await api('/auth/change-password', { method: 'PUT', body: { currentPassword, newPassword } });
+      document.getElementById('curPass').value = ''; document.getElementById('newPass').value = '';
+      msg('passMsg', 'Password updated', true);
+    } catch (e) { msg('passMsg', e.message, false); }
+  });
+</script>
+<script>lucide.createIcons();</script>
+</body>
+</html>

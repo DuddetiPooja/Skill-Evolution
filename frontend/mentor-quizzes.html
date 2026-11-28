@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quizzes · Mentor · Skill Evolution</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><rect width=24 height=24 rx=6 fill=%22%237C4DF0%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+<script src="js/api.js"></script>
+<script>Auth.require('mentor');</script>
+</head>
+<body>
+<div id="page" style="display:none;">
+
+  <div class="flex-between mb-16 fade-up" style="flex-wrap:wrap; gap:12px;">
+    <div><h2 style="font-size:22px;">Quizzes</h2><p class="muted small">Create quizzes and see how your class performed.</p></div>
+    <button class="btn btn-primary" id="new-btn"><i data-lucide="plus" width="15" height="15"></i> New quiz</button></div>
+  <div class="grid grid-3" id="quiz-list"><p class="muted small">Loading…</p></div>
+
+  <div class="modal-overlay" id="quiz-modal"><div class="modal-box" style="position:relative; max-width:680px;">
+    <button class="icon-btn modal-close" data-close style="width:36px;height:36px;" aria-label="Close"><i data-lucide="x" width="16" height="16"></i></button>
+    <h3 style="font-size:18px; margin-bottom:16px;">New quiz</h3>
+    <form id="quiz-form">
+      <div class="field"><label>Course</label><select name="courseId" id="q-course" required></select></div>
+      <div class="field"><label>Title</label><input name="title" type="text" required></div>
+      <div class="field"><label>Description</label><textarea name="description" rows="2"></textarea></div>
+      <div class="grid grid-2" style="gap:12px;"><div class="field"><label>Time limit (minutes)</label><input name="timeLimitMinutes" type="number" min="1" value="10"></div>
+        <div class="field"><label>Coins for completing</label><input name="skillCoinsReward" type="number" min="0" value="25"></div></div>
+      <div id="questions"></div>
+      <div class="flex gap-8" style="flex-wrap:wrap; margin-bottom:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="add-q">+ Add question</button>
+        <button type="button" class="btn btn-outline btn-sm" id="import-btn"><i data-lucide="upload" width="14" height="14"></i> Import from file</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="template-btn">Download template</button>
+        <input type="file" id="import-file" accept=".csv,.txt" style="display:none;">
+      </div>
+      <p class="field-hint" style="margin-bottom:16px;">File format (CSV): question, option 1, option 2, option 3, option 4, correct answer (1-4 or A-D). Options 3 and 4 may be empty.</p>
+      <button class="btn btn-primary btn-block" id="quiz-btn" type="submit">Create quiz</button>
+    </form></div></div>
+
+  <div class="modal-overlay" id="attempts-modal"><div class="modal-box" style="position:relative; max-width:640px;">
+    <button class="icon-btn modal-close" data-close style="width:36px;height:36px;" aria-label="Close"><i data-lucide="x" width="16" height="16"></i></button>
+    <h3 style="font-size:18px; margin-bottom:14px;" id="attempts-title">Attempts</h3><div id="attempts-body"></div></div></div>
+</div>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/mentor.js"></script>
+<script>MT.mount('quizzes');</script>
+<script src="js/main.js"></script>
+<script src="js/mentor-quizzes.js"></script>
+<script>lucide.createIcons();</script>
+</body>
+</html>
