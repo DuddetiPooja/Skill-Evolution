@@ -1,6 +1,6 @@
 // ===== Skill Evolution — API client (shared by every page) =====
 // Same-origin when served by the backend (http://localhost:5000); otherwise falls back to localhost:5000.
-const API_BASE = 'https://YOUR-BACKEND-URL.onrender.com';
+const API_BASE = 'https://skill-evolution-api-7qob.onrender.com';
 const API_URL = API_BASE + '/api';
 
 const Auth = {
