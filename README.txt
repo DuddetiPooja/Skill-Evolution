@@ -33,9 +33,9 @@ npm run dev                # starts on http://localhost:5000
 Seeded logins (from `npm run seed`):
 | Role    | Email                        | Password     |
 |---------|-------------------------------|---------------|
-| Admin   | admin@skillevolution.com     | Admin@123     |
-| Mentor  | mentor@skillevolution.com    | Mentor@123    |
-| Student | student@skillevolution.com   | Student@123   |
+| Admin   | admin@skillevolution.com     | (kept private) |
+| Mentor  | mentor@skillevolution.com    | (kept private) |
+| Student | student@skillevolution.com   | (kept private) |
 
 ## 2. Auth
 
@@ -143,47 +143,3 @@ utils/                        generateToken, awardCoins, notify, streak, grading
 tests/                        streak.test.js, grading.test.js (run via `npm test`)
 server.js                     app entrypoint
 ```
-
-## 9. What's covered
-Every module visible in the reference dashboard now has a working backend endpoint:
-Admin (Students, Mentors, Courses, Skill Coins, Certificates, Announcements, Live Classes,
-Leaderboard, Internship Tracker, Rewards Catalog, Notifications broadcast, Analytics, Reports,
-Career Path/Skill Assessment engine), Mentor (videos, notes, assignments, review, attendance,
-quizzes, reports), and Student (dashboard, courses/progress, lessons, notes, assignments,
-quizzes, attendance, certificates, Skill Coins + redemption, announcements, notifications,
-calendar, internship tracker, AI Mentor chat, career-path quiz).
-
-**Still open / explicitly out of scope for a first pass:**
-- The AI Mentor needs an `ANTHROPIC_API_KEY` set by you — it's wired but not usable without a real key.
-- No live-database integration tests. This sandbox has no network access to MongoDB's binary
-  download servers, so I couldn't spin up `mongodb-memory-server` or a real `mongod` to run true
-  end-to-end tests. What *is* covered: `npm test` runs a real unit-test suite (15 tests, zero
-  dependencies, using Node's built-in test runner) against the pure business logic — quiz grading,
-  per-skill scoring, career-path matching, and login-streak calculation — which is where the
-  actual risk of bugs lives, plus syntax checks, a full module-load pass, and a live HTTP boot
-  test against a running server. CRUD correctness against real data still needs verification on
-  your end once you have MongoDB available (see the testing checklist below).
-- No payment gateway integration for paid courses (the `Course.price` field exists but nothing charges a card).
-- No push/email delivery for notifications — they're stored in Mongo and polled via `GET /notifications`; wiring a real-time layer (websockets/SSE) or email digest is a frontend/infra decision.
-
-## 10. Running the test suite
-```bash
-npm test
-```
-Runs `tests/streak.test.js` and `tests/grading.test.js` via Node's built-in test runner (no
-extra dependencies). These cover the extracted pure functions in `utils/streak.js` and
-`utils/grading.js` — the login-streak/day-boundary logic, quiz grading, skill scoring, and
-career-path matching math. Controllers call into these functions rather than duplicating the
-logic, so the tests exercise the same code path the API uses.
-
-## 11. Testing checklist (do this before considering it "done" on your end)
-1. `npm install && cp .env.example .env` — fill in `MONGO_URI`, `JWT_SECRET`, and `ANTHROPIC_API_KEY` if you want AI Mentor working.
-2. `npm run seed` — populates a full working dataset (admin/mentor/student, course, lessons, assignment, quiz, attendance, certificate, rewards, internship, announcement, skills/questions/career paths).
-3. `npm run dev`, then hit `GET /api/health` to confirm the server is up.
-4. Log in as each role and walk one full flow per role (e.g. mentor uploads a lesson → student marks it complete → student's Skill Coins balance goes up → transaction shows in `/student/skill-coins`).
-
-## 12. Suggested next steps
-- Add an `Enrollment` model with its own timestamp for more precise revenue-over-time charts.
-- Add refresh tokens / token blacklist for logout-everywhere support.
-- Swap local disk storage for cloud storage before deploying multiple server instances.
-- Add request validation (e.g. `zod` or `joi`) on top of Mongoose validation for cleaner 400 error messages.
