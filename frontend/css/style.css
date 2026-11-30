@@ -579,3 +579,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, .card:focus-visible{
 
 /* Attendance legend dot */
 .legend-dot{width:9px; height:9px; border-radius:50%; display:inline-block; margin-right:6px;}
+
+/* Hidden until search is built */
+.search-bar{display:none !important;}
