@@ -1,7 +1,14 @@
 # Skill Evolution — Admin & Mentor Portal Backend
 
-Node.js + Express + MongoDB backend powering the Admin Dashboard and Mentor
-Dashboard shown in your Skill Evolution product screens.
+Node.js + Express + MongoDB backend powering the Admin Dashboard, Mentor Dashboard, and Student Dashboard of the Skill Evolution platform.
+
+## 🔗 Live Demo
+
+**[View the live app →](https://skskill-evolution-frontend.onrender.com)**
+
+The live frontend is powered by this backend API.
+
+> Hosted on Render (free tier). The first load may take 30–60 seconds if the app has been idle.
 
 ## Stack
 - **Express** — REST API
@@ -10,6 +17,7 @@ Dashboard shown in your Skill Evolution product screens.
 - **Multer** — video/note/assignment file uploads (served statically from `/uploads`)
 - **bcryptjs** — password hashing
 - **helmet, cors, express-rate-limit** — basic security hardening
+- **Docker / Docker Compose** — containerized API + MongoDB setup
 
 ## 1. Setup
 
@@ -31,8 +39,8 @@ npm run dev                # starts on http://localhost:5000
 ```
 
 Seeded logins (from `npm run seed`):
-| Role    | Email                        | Password     |
-|---------|-------------------------------|---------------|
+| Role    | Email                        | Password       |
+|---------|------------------------------|----------------|
 | Admin   | admin@skillevolution.com     | (kept private) |
 | Mentor  | mentor@skillevolution.com    | (kept private) |
 | Student | student@skillevolution.com   | (kept private) |
@@ -84,8 +92,6 @@ Send the token on every protected request:
 
 ## 5. Student endpoints (`/api/student/*`, student-only)
 
-This is the full backend for the dashboard in your reference screenshot.
-
 | Module | Endpoints |
 |---|---|
 | Dashboard | `GET /dashboard` — stats cards (courses enrolled, lessons completed, assignments done, Skill Coins, streak), each with this-week/this-month deltas |
@@ -105,7 +111,7 @@ This is the full backend for the dashboard in your reference screenshot.
 | Career Path / Skill Assessment | `GET /career-paths`, `GET /assessment/quiz`, `POST /assessment/submit`, `GET /assessment/latest`, `GET /assessment/history` |
 | Leaderboard / Live Classes | `GET /leaderboard`, `GET /live-classes` (read-only) |
 
-**Coin-earning triggers now wired end-to-end:**
+**Coin-earning triggers wired end-to-end:**
 - Daily Login (+20) — awarded automatically in `POST /auth/login`, once per calendar day, with streak tracking
 - Lesson Completed (+40) — `POST /student/lessons/:id/complete`
 - Quiz Completed (+25 default, configurable per quiz) — `POST /student/quizzes/:id/submit`, first attempt only
@@ -117,7 +123,7 @@ Every award goes through `utils/awardCoins.js`, which updates the balance, logs 
 
 ## 6. AI Mentor setup
 The AI Mentor calls the Anthropic API directly. Set `ANTHROPIC_API_KEY` in `.env` (get one from
-the Anthropic Console). `ANTHROPIC_MODEL` defaults to `claude-sonnet-5` and can be overridden.
+the Anthropic Console). `ANTHROPIC_MODEL` defaults to `claude-sonnet-5-5` and can be overridden.
 If the key isn't set, the chat endpoint returns a clear 503 rather than crashing.
 
 ## 7. File uploads
