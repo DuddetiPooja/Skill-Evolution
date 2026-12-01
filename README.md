@@ -39,12 +39,11 @@ npm run dev                # starts on http://localhost:5000
 ```
 
 Seeded logins (from `npm run seed`):
-| Role    | Email                        | Password       |
-|---------|------------------------------|----------------|
-| Admin   | admin@skillevolution.com     | (kept private) |
-| Mentor  | mentor@skillevolution.com    | (kept private) |
-| Student | student@skillevolution.com   | (kept private) |
-
+| Role    | Email                        | Password     |
+|---------|------------------------------|--------------|
+| Admin   | admin@skillevolution.com     | Admin@123    |
+| Mentor  | mentor@skillevolution.com    | Mentor@123   |
+| Student | student@skillevolution.com   | student@123  |
 ## 2. Auth
 
 ```
